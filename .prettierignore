@@ -1,0 +1,21 @@
+node_modules/
+dist/
+build/
+.next/
+.vinext/
+.wrangler/
+.wrangler-state/
+coverage/
+test-results/
+playwright-report/
+pnpm-lock.yaml
+
+# Markdown prose is hand-authored to keep roadmap and documentation diffs stable.
+*.md
+
+# Wrangler config is owner-controlled.
+wrangler.jsonc
+
+# Local databases and machine state.
+*.db
+local.db
