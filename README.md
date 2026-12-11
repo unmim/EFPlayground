@@ -4,7 +4,8 @@
 
 EFPlayground is a local-first, browser-based playground for exploring how an email system chooses
 between providers, when failover is safe, and why an uncertain timeout should not trigger a blind
-retry. It is intended to become an independent open-source learning and experimentation tool.
+retry. It is intended to become an independent learning and experimentation tool with a public
+roadmap, clear safety rules, and reproducible tests.
 
 > **Simulation only:** EFPlayground does not send email, connect to email providers, or report real
 > delivery status. Every result shown in the app is explicitly labeled as simulated.
@@ -29,14 +30,21 @@ continued or stopped.
 - Store only optional, non-sensitive preferences in the browser.
 - Establish a safe foundation for possible real-provider and AI-assisted features later.
 
+The longer-term product direction is an **Email Reliability Lab**: a freeform sandbox, handcrafted
+incident challenges, and a contextual learning layer. `TODO.md` holds the full vision, audiences,
+MVP scope, and phased roadmap.
+
 ## Current capabilities
 
-Implemented in this foundation:
+This repository is a **functional simulation prototype and engineering foundation**, not yet the
+complete Email Reliability Lab.
+
+Implemented today:
 
 - A small set of clearly simulated email providers.
 - Provider enable/disable controls and adjustable priority.
 - Deterministic scenarios for primary success, fallback success, total failure, provider
-  unavailability, and ambiguous acceptance.
+  unavailability, timeout, and ambiguous acceptance.
 - Attempt history with simulated outcome, failure category, and failover decision.
 - Safe stopping on timeout or ambiguous outcomes to avoid implying a duplicate-safe retry.
 - Optional local persistence for provider priority, enablement, and scenario selection.
@@ -44,13 +52,16 @@ Implemented in this foundation:
 - Responsive, keyboard-accessible controls and non-color status labels.
 - Unit and component/integration tests.
 
-Not implemented in this phase:
+Not implemented today:
 
 - Real email sending or provider API requests.
 - Provider credentials, API keys, webhooks, or message-content storage.
 - User accounts, a database, billing, or organizations.
 - AI-assisted composition or a server-side AI integration.
 - Automatic deployment, hosting, or a public hosted service.
+- Freeform failure injection, latency, rate-limit, or retry controls.
+- Guided incident challenges with objectives, hints, and scoring.
+- Scenario import/export and named run comparison.
 
 ## Technology stack
 
@@ -70,7 +81,7 @@ authentication, database, billing, production delivery, and integration features
 
 ## Prerequisites
 
-- Node.js 22.22.2 or newer (Node.js 24.15.0 or newer is recommended).
+- Node.js 22.22.2+, 24.15.0+, or 26+. Node.js 24.15.0+ is recommended.
 - pnpm 11.1.3, preferably selected through Corepack.
 - A modern browser for the playground UI.
 
@@ -131,8 +142,7 @@ src/
 
 tests/
 ├── unit/                   # Pure domain tests
-├── integration/            # UI and simulation interaction tests
-└── e2e/                    # Reserved for critical browser journeys
+└── integration/            # UI and simulation interaction tests
 ```
 
 The simulation engine is a pure module. It does not import React, use browser APIs, perform I/O, or
@@ -181,9 +191,11 @@ fixtures, logs, or pull requests.
 
 ## License status
 
-No open-source license has been selected yet, and this repository does **not** currently claim a
-license. A `LICENSE` file and contribution policy will be added during the public-release decision
-phase. Until then, do not assume permission to copy, modify, or redistribute the project.
+No project license has been selected yet, and this repository does **not** currently claim one. The
+licensing strategy and the trade-offs between AGPL-3.0, PolyForm Noncommercial 1.0.0, BSL 1.1, and
+PolyForm Perimeter 1.0.1 are documented in `TODO.md`; the decision is **pending owner approval**. A
+`LICENSE` file and contribution policy will be added during the public-release decision phase. Until
+then, do not assume permission to copy, modify, or redistribute the project.
 
 ## Independence from ESIray
 

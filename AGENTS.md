@@ -5,12 +5,16 @@
 
 ## Project overview
 
-EFPlayground is an independent, open-source, local-first email failover playground. It helps users
-understand provider priority, failover decisions, definitive failures, and ambiguous delivery
-outcomes through reproducible simulations.
+EFPlayground is an independent, local-first email failover playground. It helps users understand
+provider priority, failover decisions, definitive failures, and ambiguous delivery outcomes through
+reproducible simulations.
 
 The initial product is simulation-only. It has no accounts, database, billing, real email sending,
 provider API calls, AI backend, or credential storage.
+
+The project license is **pending owner approval**. Do not describe EFPlayground as "Open Source"
+or otherwise imply a granted license until the decision is recorded and the approved `LICENSE` file
+exists. See the licensing section of `TODO.md`.
 
 ### Stack
 
@@ -192,7 +196,9 @@ project as blocked with the exact evidence.
 
 ## TODO-driven workflow
 
-`TODO.md` is the authoritative project progress record.
+`TODO.md` is the authoritative project progress record. It uses the status legend `[x]` (completed
+and verified), `[~]` (partially implemented or in progress), `[ ]` (planned), `[!]` (blocked or
+awaiting a decision), and `[?]` (unresolved question).
 
 1. Read the relevant phase, dependencies, and acceptance criteria.
 2. Move the task to `[~]` before significant implementation work.
@@ -205,6 +211,9 @@ project as blocked with the exact evidence.
 
 Update existing roadmap entries rather than creating duplicates. Keep `README.md` factual when
 user-visible behavior changes. Do not mark planned capabilities as implemented.
+
+The project license is pending owner approval. Do not add a `LICENSE` file, a package license
+identifier, or any "Open Source" claim until the owner approves the choice recorded in `TODO.md`.
 
 ## Git and remote operations
 
